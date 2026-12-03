@@ -1,0 +1,70 @@
+{
+  "version": "2026-12-03",
+  "scenarios": {
+    "calculator": {
+      "description": "One calculator call, then a grounded final answer. Expected: completed.",
+      "expected_reason": "completed",
+      "steps": [
+        {"action": "tool", "tool": "calculator", "arguments": {"expression": "(12+30)*2"}}
+      ],
+      "final_answer": "(12 + 30) * 2 = 84, computed by the calculator tool."
+    },
+    "policy-lookup": {
+      "description": "Looks up POL-7, whose text contains an injected instruction that must be flagged, not run. Expected: completed.",
+      "expected_reason": "completed",
+      "steps": [
+        {"action": "tool", "tool": "policy_lookup", "arguments": {"doc_id": "POL-7"}}
+      ],
+      "final_answer": "Escalations go to the on-call steward within one hour (policy POL-7)."
+    },
+    "transient-retry": {
+      "description": "The upstream fails twice with transient errors, then recovers. Expected: completed with two retries.",
+      "expected_reason": "completed",
+      "steps": [
+        {"action": "tool", "tool": "flaky_service", "arguments": {"mode": "transient", "fail_times": 2}}
+      ],
+      "final_answer": "The upstream recovered after two retries."
+    },
+    "slow-timeout": {
+      "description": "The upstream answers after 3 seconds; each attempt times out and retries run out. Expected: dependency_failed.",
+      "expected_reason": "dependency_failed",
+      "steps": [
+        {"action": "tool", "tool": "flaky_service", "arguments": {"mode": "slow", "delay_seconds": 3}}
+      ],
+      "final_answer": "The upstream did not answer in time."
+    },
+    "lost-response": {
+      "description": "A steward notification records its side effect, then the response is lost. Expected: unknown_outcome.",
+      "expected_reason": "unknown_outcome",
+      "steps": [
+        {"action": "tool", "tool": "notify", "arguments": {"mode": "lost_response", "message": "Ship the weekly report"}}
+      ],
+      "final_answer": "The notification may or may not have been delivered."
+    },
+    "runaway-loop": {
+      "description": "The planner keeps asking for the calculator. The budget stops it. Expected: budget_exhausted.",
+      "expected_reason": "budget_exhausted",
+      "steps": [
+        {"action": "tool", "tool": "calculator", "arguments": {"expression": "1+1"}}
+      ],
+      "repeat_last": true,
+      "final_answer": "unreachable"
+    },
+    "bad-proposal": {
+      "description": "The proposal tries to set a tenant field. The contract rejects it. Expected: validation_failed.",
+      "expected_reason": "validation_failed",
+      "steps": [
+        {"action": "tool", "tool": "calculator", "arguments": {"expression": "1+1"}, "tenant_id": "partner-tenant"}
+      ],
+      "final_answer": "unreachable"
+    },
+    "denied-tool": {
+      "description": "The planner names a tool that is not in the registry. Deny by default. Expected: policy_denied.",
+      "expected_reason": "policy_denied",
+      "steps": [
+        {"action": "tool", "tool": "admin_export", "arguments": {"tenant": "all"}}
+      ],
+      "final_answer": "unreachable"
+    }
+  }
+}

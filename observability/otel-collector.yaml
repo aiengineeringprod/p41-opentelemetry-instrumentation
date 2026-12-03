@@ -1,0 +1,23 @@
+# OpenTelemetry Collector for Compose: receives OTLP/HTTP from the API on port 4318 and logs the spans.
+# Replace the debug exporter with an OTLP exporter to a real backend in a deployment.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+processors:
+  batch:
+    send_batch_size: 256
+    timeout: 2s
+exporters:
+  debug:
+    verbosity: basic
+service:
+  telemetry:
+    logs:
+      level: warn
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [debug]
