@@ -5,13 +5,14 @@ import type { LucideIcon } from "lucide-react";
 import ApiExplorer from "./ApiExplorer";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import { BudgetPanel, TraceWaterfall, prefersReducedMotion } from "./RunTimeline";
 import {
   budgetMeters, countByComponent, describeOutcome, formatMs, formatReason, inRange, shortId, validatePurpose, validateTask,
 } from "./logic";
 import type { AuditEvent, OpsSummary, Role, Run, ScenarioInfo, Session, ToolInfo, Trace } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const KNOWLEDGE_ICONS: LucideIcon[] = [BookOpen, Code2, Layers, Braces, Braces];
 const WRITER_ROLES: Role[] = ["operator", "steward"];
 const DEFAULT_LIMITS = { step: 6, toolCalls: 4, tokens: 4000, deadline: 10, retries: 2 };
@@ -245,6 +246,7 @@ export default function App() {
         {KNOWLEDGE_PAGES.includes(page) && page !== "API Explorer" &&
           <Knowledge page={page} module={module} setModule={setModule} source={source} />}
         {page === "API Explorer" && <ApiExplorer />}
+        {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
       </main>
     </div>

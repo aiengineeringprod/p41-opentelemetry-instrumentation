@@ -15,7 +15,7 @@ exporters:
 service:
   telemetry:
     logs:
-      level: warn
+      level: info
   pipelines:
     traces:
       receivers: [otlp]
