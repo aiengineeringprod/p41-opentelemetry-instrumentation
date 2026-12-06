@@ -13,7 +13,10 @@ import {
 import type { AuditEvent, OpsSummary, Role, Run, ScenarioInfo, Session, ToolInfo, Trace } from "./types";
 
 const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
-const KNOWLEDGE_ICONS: LucideIcon[] = [BookOpen, Code2, Layers, Braces, Braces];
+const KNOWLEDGE_ICONS: Record<string, LucideIcon> = {
+  "About this Project": BookOpen, "From the Book": BookOpen, "Code Explained": Code2,
+  "Tools & Frameworks": Layers, "Term Glossary": Braces, "API Explorer": Braces,
+};
 const WRITER_ROLES: Role[] = ["operator", "steward"];
 const DEFAULT_LIMITS = { step: 6, toolCalls: 4, tokens: 4000, deadline: 10, retries: 2 };
 
@@ -171,7 +174,7 @@ export default function App() {
         <span className="nav-label">WORKSPACE</span>
         {nav("Run Lab", Play)}{nav("Operations", Gauge)}
         <span className="nav-label knowledge-label"><BookOpen size={13} /> KNOWLEDGE BASE</span>
-        {KNOWLEDGE_PAGES.map((label, index) => nav(label, KNOWLEDGE_ICONS[index], true))}
+        {KNOWLEDGE_PAGES.map((label) => nav(label, KNOWLEDGE_ICONS[label] ?? BookOpen, true))}
       </nav>
       <div className="sidebar-bottom">
         {nav("Check My Understanding", CircleHelp)}

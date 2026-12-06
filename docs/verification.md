@@ -1,5 +1,34 @@
 # Verification
 
+## Current fixture container release (2026-12-06)
+
+The isolated Compose runner passed configuration, image builds, service readiness,
+HTTP/OpenAPI/Swagger smoke checks, **70 backend, 18 frontend and 6 browser tests**,
+with no skips and successful owned-stack cleanup. Nine working README-linked
+captures were refreshed. Browser scenarios check completed and failed traces,
+GenAI usage attributes, operational span counts, source/API content, quiz grading,
+key redaction and at most one pixel of mobile overflow.
+
+The Knowledge Base now maps labels to icons rather than indexing a five-icon array
+with six labels. A component regression covers the initial render. Connection
+checks respect the retained key form and require its value to be cleared. The
+initial failed report and redacted logs remain recorded.
+
+Evidence: [`results.json`](../../../quality/ci-checks/p41-browser-release/results.json).
+Repeat from the project root:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p41 --browser
+```
+
+The collector starts as an API dependency, but end-to-end collector delivery is
+not independently asserted by this gate. This is source-fingerprinted fixture
+worktree evidence using temporary credentials/databases, not clean-checkout
+reproduction, hosted Actions, live Azure or independent acceptance. Existing
+databases were preserved.
+
+## Historical native verification
+
 Build date: 2026-12-03. Everything below was run on one macOS machine. The results are reported as they were observed.
 
 ## Environment and deviations

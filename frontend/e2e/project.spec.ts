@@ -4,17 +4,18 @@ import path from "node:path";
 // Screenshots are written into the project's docs/screenshots folder. The key comes from the environment
 // (the local .env value) and is never stored in this file.
 const SHOTS = process.env.P41_SCREENSHOT_DIR || path.resolve(__dirname, "../../docs/screenshots");
-const KEY = process.env.P41_E2E_KEY || "";
+const KEY = process.env.P41_OPERATOR_KEY || process.env.P41_API_KEY || process.env.P41_E2E_KEY || "";
 
 async function connect(page: import("@playwright/test").Page) {
   await page.getByLabel("API key").fill(KEY);
   await page.getByRole("button", { name: "Connect" }).click();
+  await expect(page.getByLabel("API key")).toHaveValue("");
   await expect(page.locator(".session-line")).toBeVisible();
   await expect(page.getByRole("button", { name: "Start run" })).toBeEnabled();
 }
 
 test.beforeAll(() => {
-  if (!KEY) throw new Error("Set P41_E2E_KEY to the operator key from .env");
+  if (!KEY) throw new Error("P41_OPERATOR_KEY is required for operator browser scenarios");
 });
 
 test("run lab: start a run and see the animated trace waterfall", async ({ page }) => {
@@ -65,6 +66,13 @@ test("knowledge base pages and the API explorer", async ({ page }) => {
   await page.screenshot({ path: path.join(SHOTS, "api-explorer.png"), fullPage: true });
   await page.getByRole("button", { name: "Check My Understanding" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Check My Understanding" })).toBeVisible();
+  const questions = page.locator("article.question");
+  await expect(questions.nth(6)).toBeVisible();
+  const count = await questions.count();
+  expect(count).toBeGreaterThanOrEqual(7);
+  for (let index = 0; index < count; index += 1) await questions.nth(index).getByRole("button").first().click();
+  await page.getByRole("button", { name: `Check all ${count} answers` }).click();
+  await expect(page.locator(".quiz-score[role='status']")).toContainText(`/ ${count} correct`);
   await page.screenshot({ path: path.join(SHOTS, "understanding.png"), fullPage: true });
 });
 

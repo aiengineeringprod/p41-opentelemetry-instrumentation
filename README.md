@@ -13,9 +13,8 @@ Compose starts PostgreSQL 16, the API (FastAPI, `MODEL_PROVIDER=fixture`), an Op
 OTLP/HTTP on port 4318 and logs the spans, and the UI behind nginx on `127.0.0.1:5241`.
 Run the tests in containers with `docker compose --profile test run --rm tests` and `docker compose --profile test run --rm ui-tests`.
 
-> **Verification status:** Docker Compose was **not run** in the build that produced this README. The Docker engine did not
-> respond during the build. The compose and collector files were parsed as YAML and reviewed, and the same services were run
-> natively (see `docs/verification.md`). Treat `docker compose up` as unverified until you run it.
+> **Verification status:** current fixture container evidence and its limits are in
+> [docs/verification.md](docs/verification.md). The earlier native run remains historical evidence.
 
 ## What it shows
 
@@ -147,12 +146,12 @@ The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull request
 pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
 and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
 and Swagger through the UI proxy.
-Browser scenarios are not part of this project's baseline CI gate.
+This project also runs Playwright scenarios; install frontend dependencies and Chromium before running locally.
 
 Run the same checks from this project directory:
 
 ```bash
-python3 .github/scripts/compose_ci.py --project-id p41
+python3 .github/scripts/compose_ci.py --project-id p41 --browser
 ```
 
 CI generates temporary credentials from `.env.example`; it does not read or
